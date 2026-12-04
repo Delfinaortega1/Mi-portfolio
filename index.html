@@ -575,7 +575,7 @@ var $=function(s){return document.querySelector(s)},$$=function(s){return[].slic
 function typ(el,txt,cb,sp){var i=0;(function f(){el.textContent=txt.slice(0,++i);if(i<txt.length)setTimeout(f,sp||70);else if(cb)cb()})()}
 /* portada */
 var cv=$("#cover"),ready=0,opened=0,target="inicio";
-setTimeout(function(){typ($("#t1"),"Bienvenid a",function(){typ($("#t2"),"mi portfolio",0,45)},28);ready=1},1250);
+setTimeout(function(){typ($("#t1"),"Bienvenidos a",function(){typ($("#t2"),"mi portfolio",0,45)},28);ready=1},1250);
 function openCover(s){if(opened||!ready&&s!=="force")return;opened=1;if(s&&s!=="force")show(s);cv.classList.add("up");document.body.classList.remove("lock");document.body.classList.add("go");setTimeout(function(){cv.style.visibility="hidden"},1200)}
 cv.onclick=function(e){var g=e.target.closest("[data-go]");openCover(g?g.dataset.go:0)};
 ["wheel","touchmove"].forEach(function(ev){addEventListener(ev,function(){openCover()},{passive:true})});
