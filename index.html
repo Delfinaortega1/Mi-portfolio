@@ -555,6 +555,13 @@ a.rdp{text-decoration:none;color:inherit;width:max-content;padding:6px 14px 6px 
 @keyframes pdDeal{0%{opacity:0;translate:0 85%;rotate:var(--rz,-20deg);scale:.55}55%{opacity:1}100%{opacity:1;translate:0 0;rotate:0deg;scale:1}}
 @keyframes pdDev{0%{filter:brightness(2.4) sepia(.6) blur(6px);opacity:.25}55%{filter:brightness(1.3) sepia(.3) blur(1px);opacity:.85}100%{filter:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){#pdet.in .back,#pdet.in .kz,#pdet.in .kz h3,#pdet.in .kzc,#pdet.in .kzc img,#pdet.in #nxp{animation:none!important}#pdet.in .pdh h2{animation:none;background-size:100% 32%}}
+/* ===== CELU: las pestañas no se mueven solas al scrollear ===== */
+.tabsbar{overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-y:none}
+@media(hover:none),(max-width:600px){
+ .tabsbar{touch-action:pan-x pan-y!important}
+ .tb,.tb:hover,.tb:active,.tb:focus{top:4px!important;transition:background .2s,box-shadow .2s!important}
+ .tb[aria-selected=true],.tb[aria-selected=true]:hover,.tb[aria-selected=true]:active,.tb[aria-selected=true]:focus{top:0!important}
+}
 </style>
 </head>
 <body class="lock">
@@ -1083,5 +1090,8 @@ $("#pln").addEventListener("click", function (e) {
 })();
 </script>
 
+<script>/* pestañas: que nunca queden corridas para arriba */
+(function(){var t=document.getElementById("tabs");if(!t)return;function f(){if(t.scrollTop)t.scrollTop=0}t.addEventListener("scroll",f,{passive:true});addEventListener("scroll",f,{passive:true});f()})();
+</script>
 </body>
 </html>
