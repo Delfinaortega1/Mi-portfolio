@@ -489,7 +489,7 @@ a.rdp{text-decoration:none;color:inherit;width:max-content;padding:6px 14px 6px 
 .pln{height:1264px}
 .pfr .ptag{white-space:normal;width:max-content;max-width:345px;line-height:.95;padding:8px 18px 10px}
 .pfr .ptag small{font-size:15px;letter-spacing:.1em;line-height:1.25;margin-top:6px}
-@media(max-width:600px){.door{padding:25% 8% 0}.door b{font-size:1.15rem;line-height:1.05}.door span{font-size:.98rem;line-height:1.08;margin-top:2px}}
+@media(max-width:600px){.door{padding:30% 8% 0}.door b{font-size:1.15rem;line-height:1.05}.door span{font-size:.98rem;line-height:1.1;margin-top:2px}}
 /* ===== PAQUETES: animación (hojas que se despliegan + resaltador + sello) ===== */
 .pk{perspective:1100px}
 .pk li{position:relative;border-bottom:0!important}
@@ -555,9 +555,6 @@ a.rdp{text-decoration:none;color:inherit;width:max-content;padding:6px 14px 6px 
 @keyframes pdDeal{0%{opacity:0;translate:0 85%;rotate:var(--rz,-20deg);scale:.55}55%{opacity:1}100%{opacity:1;translate:0 0;rotate:0deg;scale:1}}
 @keyframes pdDev{0%{filter:brightness(2.4) sepia(.6) blur(6px);opacity:.25}55%{filter:brightness(1.3) sepia(.3) blur(1px);opacity:.85}100%{filter:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){#pdet.in .back,#pdet.in .kz,#pdet.in .kz h3,#pdet.in .kzc,#pdet.in .kzc img,#pdet.in #nxp{animation:none!important}#pdet.in .pdh h2{animation:none;background-size:100% 32%}}
-/* ===== PESTAÑAS FIJAS ARRIBA AL SCROLLEAR ===== */
-.tabsbar{position:sticky;top:0}
-.tabsbar.stuck{z-index:30;background:linear-gradient(var(--bg),var(--bg)) 0 0/100% calc(100% - 14px) no-repeat,var(--ftile) 0 0/1275px auto;box-shadow:0 10px 14px -10px #05204f40}
 </style>
 </head>
 <body class="lock">
@@ -666,8 +663,7 @@ var t=$(".tb[aria-selected=true]"),tb=$("#tabs");if(t&&tb)tb.scrollTo({left:Math
 scrollTo({top:0,behavior:"smooth"});if(id=="proyectos")back();if(id=="contacto"&&!wrote){wrote=1;write()}}
 document.addEventListener("click",function(e){var g=e.target.closest("[data-s],[data-go]");if(g&&g.closest("#cover")==null)show(g.dataset.s||g.dataset.go)});
 
-/* estrellitas que giran al scrollear: solo se actualizan ellas (antes se recalculaba toda la página en cada scroll) */
-(function(){var q=0,sts=$$(".st");addEventListener("scroll",function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;var r=scrollY*.25+"deg";for(var i=0;i<sts.length;i++)sts[i].style.setProperty("--sr",r)})},{passive:true})})();
+addEventListener("scroll",function(){document.documentElement.style.setProperty("--sr",scrollY*.25+"deg")},{passive:true});
 /* proyectos */
 var im=function(s,c){return'<img class="'+(c||"")+'" src="'+encodeURI(s)+'" alt="" loading="lazy" onerror="this.remove()">'};
 var pf=function(s,c){return'<figure class="po'+c+'"><img src="'+encodeURI(s)+'" alt="" loading="lazy" onerror="this.parentNode.remove()"></figure>'};
@@ -890,32 +886,6 @@ $$("#s-servicios .cols>div").forEach(function(d){
   new MutationObserver(function(){if(sec.classList.contains("on")){disp=cols.map(function(){return 0});line=0;start()}}).observe(sec,{attributes:true,attributeFilter:["class"]});
   if(sec.classList.contains("on"))start();
 })();
-/* scroll suave y de a poquito con la ruedita del mouse / touchpad (solo compu) */
-(function(){
-  if(!matchMedia("(pointer:fine)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  var cur=0,tgt=0,last=-1,run=0,K=.6,EASE=.14;
-  function max(){return document.documentElement.scrollHeight-innerHeight}
-  function loop(){
-    if(last>=0&&Math.abs(scrollY-last)>2){run=0;return}            /* otra cosa movió la página (pestañas, botones): se corta */
-    cur+=(tgt-cur)*EASE;if(Math.abs(tgt-cur)<.5)cur=tgt;
-    scrollTo({top:cur,behavior:"instant"});last=scrollY;
-    if(cur!==tgt)requestAnimationFrame(loop);else{run=0;last=-1}
-  }
-  addEventListener("wheel",function(e){
-    if(e.defaultPrevented||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
-    if(document.body.classList.contains("lock")||($("#lb")&&$("#lb").classList.contains("on")))return;
-    e.preventDefault();
-    var d=e.deltaY*(e.deltaMode==1?16:e.deltaMode==2?innerHeight:1);
-    d=Math.max(-120,Math.min(120,d))*K;
-    if(!run){cur=tgt=scrollY;last=-1}
-    tgt=Math.max(0,Math.min(max(),tgt+d));
-    if(!run){run=1;requestAnimationFrame(loop)}
-  },{passive:false});
-})();
-/* pestañas fijas: se marcan cuando quedan pegadas arriba */
-(function(){var tb=$("#tabs"),q=0;if(!tb)return;
-  function chk(){q=0;var on=scrollY>tb.parentNode.offsetTop+2;tb.classList.toggle("stuck",on)}
-  addEventListener("scroll",function(){if(!q){q=1;requestAnimationFrame(chk)}},{passive:true});chk()})();
 /* ===== ANIMACIONES AL SCROLLEAR ===== */
 (function(){
   var sel=[".scr h2",".scr>p",".scr .lead",".hero .pol",".hero h1",".hero>div",".hero .btn",".door",".ab .booth",".ab>div:last-child p",".cols>div",".pk li",".q",".type",".ctb",".mx",".plz"];
