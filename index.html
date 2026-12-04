@@ -471,15 +471,16 @@ a.rdp{text-decoration:none;color:inherit;width:max-content;padding:6px 14px 6px 
 .rdnota{position:relative;margin:22px auto 0;max-width:380px;padding:14px 16px 14px 18px;text-align:left;background:#fff6d9;border-radius:4px;box-shadow:0 6px 14px #8f2c3c22;rotate:-1.2deg;font-size:.9rem;line-height:1.45;color:var(--ink)}
 .rdnota:before{content:"";position:absolute;left:50%;top:-11px;width:80px;height:22px;margin-left:-40px;background:#f4c2c9cc;rotate:3deg}
 .rdnota b{display:block;font:700 .72rem var(--tw);letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
-.door:after {
-  display: none !important;
-  /* gestión de redes: todo centrado en una columna */
-.rdv{grid-template-columns:1fr;justify-items:center;text-align:center;gap:24px}
-.rdh{display:flex;flex-direction:column;align-items:center}
-.rdh h2{font-size:clamp(2rem,6vw,3.4rem)}
-.rdp{margin:0 auto}
-.rdc{width:100%;max-width:520px;margin:0 auto}
-.rdnota{text-align:left}
+.door:after { display: none !important; }
+/* Gestión de redes: adaptación a pantallas chicas */
+@media(max-width:760px){
+  .rdv{grid-template-columns:1fr;justify-items:center;text-align:center;gap:24px}
+  .rdh{display:flex;flex-direction:column;align-items:center;min-width:0;width:100%}
+  .rdh h2{font-size:clamp(2rem,6vw,3.4rem);max-width:100%;overflow-wrap:anywhere}
+  .rdp{margin:0 auto;max-width:100%;width:auto}
+  .rdp b{overflow-wrap:anywhere}
+  .rdc{width:100%;max-width:520px;margin:0 auto;box-sizing:border-box}
+  .rdnota{text-align:left}
 }
 
 </style>
